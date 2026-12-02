@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NOAH - Premium Men Suits | نوح للبدل الرجالية الفاخرة</title>
+    <meta
+      name="description"
+      content="متجر نوح للبدل الرجالية الفاخرة - تشكيلة حصرية من البدل الكلاسيكية والتوكسيدو بخياطة ملكية وخامات إيطالية فاخرة."
+    />
+    <meta property="og:title" content="NOAH - Premium Men Suits" />
+    <meta
+      property="og:description"
+      content="متجر نوح للبدل الرجالية الفاخرة - تشكيلة حصرية من البدل الكلاسيكية والتوكسيدو."
+    />
+    <meta property="og:type" content="website" />
+    <link
+      rel="icon"
+      type="image/png"
+      href="https://res.cloudinary.com/h74mxqsb/image/upload/v1796162267/noah_logo_aoh7j8.png"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Naskh+Arabic:wght@500;600;700&family=Playfair+Display:wght@700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preload" href="/fonts/AgueroSerif.woff" as="font" type="font/woff" crossorigin />
+    <link rel="preload" href="/fonts/VEXA.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <!-- Closed Store Alert Bar -->
+    <div id="closed-alert-bar" class="closed-alert-bar hidden" role="alert">
+      <div class="container closed-alert-inner">
+        <strong>المتجر مغلق حالياً</strong>
+        <span>·</span>
+        <span>يفتح من جديد الساعة <strong id="closed-reopen-time" class="tabular"></strong></span>
+        <span id="closed-alert-note-wrap" class="hidden">
+          · <span id="closed-alert-note"></span>
+        </span>
+      </div>
+    </div>
+
+    <!-- Section 1: Hero Showcase (Strict Reference Proportions at y=0) -->
+    <section id="hero-section" class="hero-section" aria-label="واجهة نوح">
+      <div class="hero-crest-wrap">
+        <img
+          src="https://res.cloudinary.com/h74mxqsb/image/upload/v1796162267/noah_logo_aoh7j8.png"
+          alt="شعار نوح المركزي"
+          class="hero-center-emblem"
+          referrerpolicy="no-referrer"
+        />
+      </div>
+
+      <div class="hero-stage">
+        <div class="hero-noah-word" dir="ltr" aria-label="NOAH">
+          <span class="hero-noah-letter">N</span>
+          <span class="hero-noah-letter">O</span>
+          <span class="hero-noah-letter">A</span>
+          <span class="hero-noah-letter">H</span>
+        </div>
+
+        <div class="hero-model-wrap">
+          <img
+            src="https://res.cloudinary.com/h74mxqsb/image/upload/v1796136012/watermarked_img_11869473946349137966-Photoroom_oblx1v.png"
+            alt="بدلة نوح الرجالية الفاخرة"
+            class="hero-model-img"
+            referrerpolicy="no-referrer"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Sticky Header (Positioned at top of Section 2 Lookbook just like reference ORZR bar) -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <button id="brand-reset-btn" class="brand-trigger" type="button" aria-label="العودة للأعلى">
+          <img
+            src="https://res.cloudinary.com/h74mxqsb/image/upload/v1796162267/noah_logo_aoh7j8.png"
+            alt="شعار نوح"
+            class="brand-logo-img"
+            referrerpolicy="no-referrer"
+          />
+          <span class="brand-wordmark">
+            <span class="brand-wordmark-en">NOAH</span>
+            <span class="brand-wordmark-ar">بدل رجالية فاخرة</span>
+          </span>
+        </button>
+
+        <div class="header-search-wrap">
+          <svg
+            class="search-icon-svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            id="search-input"
+            type="search"
+            class="header-search-input"
+            placeholder="ابحث عن بدلة، فئة، أو وصف..."
+            aria-label="بحث في المنتجات"
+          />
+          <button
+            id="clear-search-btn"
+            class="search-clear-btn hidden"
+            type="button"
+            aria-label="مسح البحث"
+          >
+            ×
+          </button>
+        </div>
+
+        <div class="header-actions">
+          <button id="my-orders-btn" class="header-btn" type="button">
+            <span>طلباتي</span>
+          </button>
+          <button id="open-cart-btn" class="header-btn header-btn-primary" type="button">
+            <span>السلة</span>
+            <span id="header-cart-badge" class="cart-badge tabular">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Store Closed Panel (Visible when isOpen === false) -->
+    <section id="store-closed-panel-wrap" class="container hidden">
+      <div class="store-closed-panel">
+        <div class="viewfinder-title" style="justify-content: center; margin-bottom: 14px;">
+          <span class="viewfinder-bracket right"></span>
+          <span>تنبيه إغلاق المتجر</span>
+          <span class="viewfinder-bracket left"></span>
+        </div>
+        <h2>نعتذر، متجر نوح مغلق حالياً</h2>
+        <p style="color: var(--ink-muted); margin: 0;">
+          نستقبل طلباتكم خلال ساعات العمل الرسمية الموضحة أدناه.
+        </p>
+        <div class="closed-hours-grid">
+          <div>
+            <div style="font-size: 0.85rem; color: var(--ink-muted);">موعد الافتتاح</div>
+            <strong id="closed-panel-open-time" class="tabular" style="font-size: 1.3rem;"></strong>
+          </div>
+          <div>
+            <div style="font-size: 0.85rem; color: var(--ink-muted);">موعد الإغلاق</div>
+            <strong id="closed-panel-close-time" class="tabular" style="font-size: 1.3rem;"></strong>
+          </div>
+        </div>
+        <div id="closed-panel-note" class="closed-note-box hidden"></div>
+      </div>
+    </section>
+
+    <!-- Section 2: Editorial Lookbook Rack & Product Catalog -->
+    <main id="catalog-main-section" class="catalog-stage-section">
+      <!-- Perspective Editorial Rack Showcase (Reference Section 2: Rack Left, Specs Right) -->
+      <div id="editorial-rack-wrap" class="editorial-rack-wrap hidden">
+        <div class="container">
+          <div class="rack-layout" id="rackLayout">
+            <button
+              id="refresh-catalog-btn"
+              class="refresh-catalog-btn rack-refresh-btn"
+              type="button"
+              aria-label="تحديث الكتالوج"
+              title="تحديث الكتالوج"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+                <polyline points="21 3 21 9 15 9" />
+              </svg>
+            </button>
+
+            <!-- Far-Left Vertical Progress Indicator -->
+            <aside class="vertical-progress" aria-label="تقدم البدل">
+              <span class="vertical-progress__num tabular" id="progressCurrent">01</span>
+              <div class="vertical-progress__track" id="progressTrack" role="tablist" aria-label="اختر بدلة">
+                <div class="vertical-progress__thumb" id="progressThumb"></div>
+              </div>
+              <span class="vertical-progress__num tabular" id="progressTotal">05</span>
+            </aside>
+
+            <!-- Center-Left Diagonal Clothes Rack Stage -->
+            <div class="rack-stage" id="rackStage" tabindex="0" aria-label="معرض البدل المعلق">
+              <svg
+                class="rack-rail-svg"
+                id="rackRailSvg"
+                viewBox="0 0 1000 760"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <defs>
+                  <linearGradient id="railMetallic" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#1A1A18" />
+                    <stop offset="55%" stop-color="#3E3D39" />
+                    <stop offset="100%" stop-color="#76746D" stop-opacity="0.72" />
+                  </linearGradient>
+                  <linearGradient id="railHighlight" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#8F8D86" stop-opacity="0.65" />
+                    <stop offset="100%" stop-color="#EAE8E3" stop-opacity="0.1" />
+                  </linearGradient>
+                </defs>
+                <!-- Ceiling mounting rod -->
+                <line id="railMountLine" x1="360" y1="0" x2="360" y2="62" stroke="#2B2A28" stroke-width="3" />
+                <circle id="railMountRing" cx="360" cy="62" r="5" fill="#1C1C1B" />
+                <!-- Main diagonal rail -->
+                <line
+                  id="railMainLine"
+                  x1="280"
+                  y1="26"
+                  x2="950"
+                  y2="340"
+                  stroke="url(#railMetallic)"
+                  stroke-width="6.5"
+                  stroke-linecap="round"
+                />
+                <line
+                  id="railSpecLine"
+                  x1="280"
+                  y1="24"
+                  x2="950"
+                  y2="338"
+                  stroke="url(#railHighlight)"
+                  stroke-width="1.4"
+                  stroke-linecap="round"
+                />
+                <!-- End cap -->
+                <circle id="railEndCap" cx="950" cy="340" r="4" fill="#5E5C56" />
+              </svg>
+
+              <!-- Garment Items Container -->
+              <div class="rack-items" id="rackItems"></div>
+
+              <!-- Subtle Floor Contact Shadow -->
+              <div class="rack-floor-shadow" aria-hidden="true"></div>
+
+              <!-- Swipe Controls (Desktop & Mobile) -->
+              <div class="rack-swipe-controls" aria-label="أزرار تمرير البدل">
+                <button type="button" class="rack-arrow-btn" id="rack-stage-prev-btn" aria-label="البدلة السابقة">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M15 6l-6 6 6 6" />
+                  </svg>
+                </button>
+                <button type="button" class="rack-swipe-btn" id="rack-stage-swipe-btn" aria-label="تبديل البدلة">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M7 16l-4-4 4-4M17 8l4 4-4 4M3 12h18" />
+                  </svg>
+                </button>
+                <button type="button" class="rack-arrow-btn" id="rack-stage-next-btn" aria-label="البدلة التالية">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M9 6l6 6-6 6" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="rack-spec-panel" dir="rtl">
+              <div class="rack-spec-top-row">
+                <div class="rack-index-line">
+                  <span id="rack-item-index" class="en-serif tabular" style="font-weight: 700;">01</span>
+                  <span>—</span>
+                  <span id="rack-item-category"></span>
+                </div>
+                <div id="category-pills" class="category-pills-scroll" role="tablist" aria-label="تصفح الأقسام"></div>
+              </div>
+              <h2 id="rack-item-title" class="rack-title"></h2>
+              <p id="rack-item-desc" class="rack-desc"></p>
+
+              <div class="rack-specs-table">
+                <div class="rack-spec-row">
+                  <span class="rack-spec-label">السعر</span>
+                  <span id="rack-item-price" class="rack-spec-val rack-price-val tabular"></span>
+                </div>
+                <div class="rack-spec-row">
+                  <span class="rack-spec-label">التصنيف</span>
+                  <span id="rack-item-cat-val" class="rack-spec-val"></span>
+                </div>
+              </div>
+
+              <div class="rack-actions-row">
+                <button id="rack-buy-now-btn" class="btn-editorial-primary" type="button">
+                  اطلب الآن
+                </button>
+                <button id="rack-view-detail-btn" class="btn-editorial-secondary" type="button">
+                  عرض التفاصيل ↗
+                </button>
+              </div>
+
+              <div class="rack-pagination-bar">
+                <span id="rack-counter" class="en-serif tabular" style="font-weight: 700;">01 / 05</span>
+                <div class="rack-arrow-group">
+                  <button id="rack-prev-btn" class="editorial-icon-btn" type="button" aria-label="السابق">
+                    →
+                  </button>
+                  <button id="rack-next-btn" class="editorial-icon-btn" type="button" aria-label="التالي">
+                    ←
+                  </button>
+                </div>
+              </div>
+              <div class="rack-progress-track" aria-hidden="true">
+                <div id="rack-progress-fill" class="rack-progress-fill" style="width: 20%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div id="empty-catalog-state" class="empty-catalog-box hidden">
+          <h3 style="margin-top: 0;">لا توجد منتجات متاحة حالياً</h3>
+          <p style="color: var(--ink-muted);">
+            لم يتم العثور على منتجات مطابقة أو أن جدول البيانات فارغ حالياً.
+          </p>
+          <div style="display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;">
+            <button id="empty-reset-filter-btn" class="btn-editorial-secondary hidden" type="button">
+              عرض الكل
+            </button>
+            <button id="empty-refresh-btn" class="btn-editorial-primary" type="button">
+              إعادة التحديث
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Section 3: About Us + Metallic Chrome Emblems + Tilted Monogram Ribbon -->
+    <section class="about-dark-section" aria-label="عن دار نوح">
+      <div class="about-dark-card">
+        <div class="chrome-sculpture-box" aria-hidden="true">
+          <svg class="chrome-sculpture-svg" viewBox="0 0 160 160">
+            <defs>
+              <radialGradient id="chromeGrad1" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#f5f5f5" />
+                <stop offset="28%" stop-color="#7c7e82" />
+                <stop offset="68%" stop-color="#191a1c" />
+                <stop offset="100%" stop-color="#525458" />
+              </radialGradient>
+            </defs>
+            <path
+              d="M80 10 C89 48 112 71 150 80 C112 89 89 112 80 150 C71 112 48 89 10 80 C48 71 71 48 80 10 Z"
+              fill="url(#chromeGrad1)"
+              stroke="rgba(255,255,255,0.28)"
+              stroke-width="1.5"
+            />
+            <circle cx="80" cy="80" r="18" fill="#101010" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" />
+          </svg>
+        </div>
+
+        <div class="about-center-copy">
+          <h2>
+            <span class="viewfinder-title" style="justify-content: center;">
+              <span class="viewfinder-bracket right"></span>
+              <span>عن نوح</span>
+              <span class="viewfinder-bracket left"></span>
+            </span>
+          </h2>
+          <p>
+            نوح — دار أزياء متخصصة في البدل الرجالية الفاخرة والتوكسيدو المصمم بعناية فائقة لتمنحك
+            حضوراً ملكياً لا يُنسى في أرقى المناسبات واجتماعات النخبة.
+          </p>
+          <p>
+            نجمع بين دقة القصّات الهندسية، فخامة الأنسجة المختارة، واللمسة العصرية الهادئة التي تبرز
+            تفاصيل الشخصية بثقة ورقي.
+          </p>
+        </div>
+
+        <div class="chrome-sculpture-box" aria-hidden="true">
+          <svg class="chrome-sculpture-svg" viewBox="0 0 160 160">
+            <defs>
+              <linearGradient id="chromeGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="35%" stop-color="#696b70" />
+                <stop offset="72%" stop-color="#111214" />
+                <stop offset="100%" stop-color="#9ca0a6" />
+              </linearGradient>
+            </defs>
+            <polygon
+              points="80,12 96,54 142,42 110,78 144,114 98,104 80,148 62,104 16,114 50,78 18,42 64,54"
+              fill="url(#chromeGrad2)"
+              stroke="rgba(255,255,255,0.28)"
+              stroke-width="1.5"
+            />
+          </svg>
+        </div>
+      </div>
+
+      <div class="metallic-ribbon-band" aria-hidden="true">
+        <div class="metallic-ribbon-track">
+          <span class="ribbon-emblem-item">◆ NOAH SUITS ◆ ROYAL TAILORING ◆ BESPOKE EDITION ◆</span>
+          <span class="ribbon-emblem-item">◆ NOAH SUITS ◆ ROYAL TAILORING ◆ BESPOKE EDITION ◆</span>
+          <span class="ribbon-emblem-item">◆ NOAH SUITS ◆ ROYAL TAILORING ◆ BESPOKE EDITION ◆</span>
+          <span class="ribbon-emblem-item">◆ NOAH SUITS ◆ ROYAL TAILORING ◆ BESPOKE EDITION ◆</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Dark Footer (Strict Reference + Customer Service Card, NO /chef link) -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-handle">
+          <span class="viewfinder-title">
+            <span class="viewfinder-bracket right"></span>
+            <span>NOAH_SUITS</span>
+            <span class="viewfinder-bracket left"></span>
+          </span>
+        </div>
+
+        <div class="footer-follow-label">تابعنا على</div>
+
+        <div class="footer-social-row">
+          <a
+            id="footer-wa-icon"
+            href="https://wa.me/20123456789"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-social-link"
+            aria-label="واتساب نوح"
+          >
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+            </svg>
+          </a>
+          <a
+            id="footer-phone-icon"
+            href="tel:0123456789"
+            class="footer-social-link"
+            aria-label="اتصال هاتفي"
+          >
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+          </a>
+        </div>
+
+        <div class="footer-noah-arabic-mark" aria-label="نوح">نوح</div>
+
+        <div class="footer-cs-card">
+          <div class="footer-cs-header">
+            <div style="text-align: start;">
+              <div style="font-size: 0.9rem; color: var(--ink-light-muted);">خدمة العملاء والشكاوى</div>
+              <div id="footer-cs-phone" class="footer-cs-phone tabular">0 12 3456789</div>
+            </div>
+            <div class="footer-cs-actions">
+              <button id="footer-copy-cs-btn" class="footer-btn-dark" type="button">
+                نسخ الرقم
+              </button>
+              <a
+                id="footer-whatsapp-btn"
+                href="https://wa.me/20123456789"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-btn-dark"
+              >
+                واتساب مباشر
+              </a>
+            </div>
+          </div>
+          <div class="footer-summary-strip">
+            <span>التوصيل للمنزل: <strong id="footer-delivery-fee" class="tabular">80 ج.م</strong></span>
+            <span>·</span>
+            <span>فودافون كاش / إنستاباي / أورانج / اتصالات / الدفع عند الاستلام</span>
+          </div>
+        </div>
+
+        <div class="footer-copyright">© 2026 NOAH - Premium Men Suits. جميع الحقوق محفوظة.</div>
+      </div>
+    </footer>
+
+    <!-- Product Detail Modal -->
+    <div id="pdp-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pdp-title">
+      <div class="modal-panel">
+        <div class="modal-header">
+          <span id="pdp-category-tag" style="font-weight: 700; color: var(--ink-muted);"></span>
+          <button id="pdp-close-btn" class="modal-close-btn" type="button" aria-label="إغلاق">×</button>
+        </div>
+        <div class="pdp-grid">
+          <div>
+            <div class="pdp-gallery-main">
+              <button id="pdp-prev-img" class="card-nav-arrow prev" style="opacity: 1;" type="button" aria-label="الصورة السابقة">›</button>
+              <img id="pdp-main-img" src="" alt="" class="pdp-main-img" referrerpolicy="no-referrer" />
+              <button id="pdp-next-img" class="card-nav-arrow next" style="opacity: 1;" type="button" aria-label="الصورة التالية">‹</button>
+            </div>
+            <div id="pdp-thumb-strip" class="pdp-thumb-strip"></div>
+          </div>
+
+          <div class="pdp-info-col">
+            <h2 id="pdp-title" class="product-font" style="margin: 0; font-size: clamp(3.2rem, 6vw, 4.6rem); line-height: 0.96;"></h2>
+            <div id="pdp-unit-price" class="price-font tabular" style="font-size: 2.05rem; line-height: 1.1;"></div>
+            <p id="pdp-description" style="margin: 0; color: var(--ink-muted); line-height: 1.8;"></p>
+
+            <div style="display: flex; align-items: center; justify-content: space-between; padding-block: 12px; border-top: 1px solid var(--border-stone); border-bottom: 1px solid var(--border-stone);">
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <span style="font-weight: 700;">الكمية:</span>
+                <div class="qty-stepper">
+                  <button id="pdp-qty-dec" type="button" aria-label="تقليل الكمية">−</button>
+                  <span id="pdp-qty-val" class="tabular">1</span>
+                  <button id="pdp-qty-inc" type="button" aria-label="زيادة الكمية">+</button>
+                </div>
+              </div>
+              <div>
+                <span style="color: var(--ink-muted);">الإجمالي: </span>
+                <strong id="pdp-line-total" class="price-font tabular" style="font-size: 1.45rem;"></strong>
+              </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+              <button id="pdp-buy-now-btn" class="btn-editorial-primary" type="button">اطلب الآن</button>
+              <button id="pdp-add-cart-btn" class="btn-editorial-secondary" type="button">أضف إلى السلة</button>
+            </div>
+
+            <div>
+              <div style="font-size: 0.86rem; color: var(--ink-muted); margin-bottom: 4px;">رابط المشاركة المباشر</div>
+              <div class="share-url-box">
+                <input id="pdp-share-url" class="share-url-input" type="text" readonly />
+                <button id="pdp-copy-url-btn" class="btn-editorial-secondary" type="button" style="padding: 6px 12px;">
+                  نسخ الرابط
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cart / Checkout / Success Drawer -->
+    <div id="cart-drawer" class="drawer-backdrop hidden" role="dialog" aria-modal="true" aria-label="سلة التسوق وإتمام الطلب">
+      <div class="drawer-panel">
+        <div class="modal-header">
+          <strong id="drawer-title" style="font-size: 1.15rem;">سلة التسوق</strong>
+          <button id="drawer-close-btn" class="modal-close-btn" type="button" aria-label="إغلاق">×</button>
+        </div>
+
+        <div id="drawer-body" class="drawer-body"></div>
+        <div id="drawer-footer" class="drawer-footer"></div>
+      </div>
+    </div>
+
+    <!-- My Orders Modal -->
+    <div id="orders-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="طلباتي">
+      <div class="modal-panel" style="max-width: 780px;">
+        <div class="modal-header">
+          <strong style="font-size: 1.2rem;">طلباتي ومتابعة الحالة</strong>
+          <button id="orders-close-btn" class="modal-close-btn" type="button" aria-label="إغلاق">×</button>
+        </div>
+        <div id="orders-modal-body" style="padding: 22px; display: flex; flex-direction: column; gap: 14px;"></div>
+      </div>
+    </div>
+
+    <div id="toast-stack" class="toast-stack"></div>
+
+    <script type="module" src="/js/store.js"></script>
+  </body>
+</html>

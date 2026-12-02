@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NOAH — لوحة الإدارة والطلبات</title>
+    <link
+      rel="icon"
+      type="image/png"
+      href="https://res.cloudinary.com/h74mxqsb/image/upload/v1796162267/noah_logo_aoh7j8.png"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Naskh+Arabic:wght@500;600;700&family=Playfair+Display:wght@700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body class="chef-body">
+    <!-- Login / First-Run Setup Gate -->
+    <section id="chef-auth-screen" class="chef-login-wrap">
+      <div class="chef-login-card">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <img
+            src="https://res.cloudinary.com/h74mxqsb/image/upload/v1796162267/noah_logo_aoh7j8.png"
+            alt="شعار نوح"
+            style="width: 42px; height: 42px; object-fit: contain;"
+            referrerpolicy="no-referrer"
+          />
+          <div>
+            <div class="en-serif" style="font-size: 1.35rem; font-weight: 700; letter-spacing: 0.14em;">NOAH</div>
+            <div style="font-size: 0.85rem; color: var(--ink-muted);">لوحة إدارة المتجر والطلبات</div>
+          </div>
+        </div>
+
+        <div id="auth-setup-banner" class="hidden" style="padding: 12px; background: var(--bg-stone); border: 1px solid var(--border-stone); font-size: 0.92rem;">
+          إعداد أول مرة: لم يتم ضبط متغير <code>CHEF_PIN</code> في البيئة. أنشئ رمز دخول الإدارة الآن لتأمين اللوحة.
+        </div>
+
+        <form id="chef-auth-form" style="display: flex; flex-direction: column; gap: 14px;">
+          <div class="form-field">
+            <label id="chef-pin-label" class="form-label" for="chef-pin-input">رمز الدخول (PIN)</label>
+            <div class="pin-input-wrap">
+              <input
+                id="chef-pin-input"
+                type="password"
+                class="editorial-input"
+                placeholder="أدخل رمز الإدارة..."
+                autocomplete="current-password"
+                required
+              />
+              <button id="toggle-pin-visibility" class="pin-toggle-btn" type="button">إظهار</button>
+            </div>
+          </div>
+
+          <div id="chef-auth-error" class="hidden" style="color: #b91c1c; font-size: 0.9rem; font-weight: 700;"></div>
+
+          <button id="chef-auth-submit" class="btn-editorial-primary" type="submit" style="width: 100%;">
+            دخول إلى لوحة الإدارة
+          </button>
+        </form>
+
+        <a href="/" class="btn-editorial-secondary" style="text-align: center;">
+          العودة إلى المتجر
+        </a>
+      </div>
+    </section>
+
+    <!-- Authenticated Chef Dashboard -->
+    <div id="chef-dashboard-shell" class="hidden">
+      <header class="chef-topbar">
+        <div class="chef-topbar-inner">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <img
+              src="https://res.cloudinary.com/h74mxqsb/image/upload/v1796162267/noah_logo_aoh7j8.png"
+              alt="شعار نوح"
+              style="width: 34px; height: 34px; object-fit: contain; filter: brightness(1.1);"
+              referrerpolicy="no-referrer"
+            />
+            <div>
+              <strong class="en-serif" style="letter-spacing: 0.14em; font-size: 1.15rem;">NOAH ADMIN</strong>
+              <span style="margin-inline-start: 10px; font-size: 0.85rem; color: var(--ink-light-muted);">
+                لوحة التحكم والمبيعات
+              </span>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
+            <button id="sound-toggle-btn" class="footer-btn-dark" type="button">
+              تنبيهات الصوت: مفعّلة
+            </button>
+            <a href="/" class="footer-btn-dark">العودة للمتجر</a>
+            <button id="chef-logout-btn" class="footer-btn-dark" type="button">تسجيل الخروج</button>
+          </div>
+        </div>
+      </header>
+
+      <nav class="chef-tabs-bar" aria-label="أقسام لوحة الإدارة">
+        <div class="chef-tabs-inner">
+          <button class="chef-tab-btn active" data-tab="active" type="button">الطلبات النشطة</button>
+          <button class="chef-tab-btn" data-tab="archive" type="button">الأرشيف</button>
+          <button class="chef-tab-btn" data-tab="analytics" type="button">المبيعات والأرباح</button>
+          <button class="chef-tab-btn" data-tab="settings" type="button">إعدادات المتجر والكتالوج</button>
+        </div>
+      </nav>
+
+      <main class="chef-main">
+        <!-- Tab 1: Active Orders -->
+        <section id="tab-active" class="chef-tab-panel"></section>
+
+        <!-- Tab 2: Archived Orders -->
+        <section id="tab-archive" class="chef-tab-panel hidden"></section>
+
+        <!-- Tab 3: Sales & Profits Analytics -->
+        <section id="tab-analytics" class="chef-tab-panel hidden"></section>
+
+        <!-- Tab 4: Store Settings & Catalog Preview -->
+        <section id="tab-settings" class="chef-tab-panel hidden"></section>
+      </main>
+    </div>
+
+    <!-- Receipt Inspection Modal -->
+    <div id="receipt-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="فحص إيصال الدفع">
+      <div class="modal-panel" style="max-width: 680px;">
+        <div class="modal-header">
+          <strong id="receipt-modal-title">فحص إيصال التحويل</strong>
+          <button id="receipt-modal-close" class="modal-close-btn" type="button" aria-label="إغلاق">×</button>
+        </div>
+        <div id="receipt-modal-body" style="padding: 22px; display: flex; flex-direction: column; gap: 14px;"></div>
+      </div>
+    </div>
+
+    <!-- Rejection Reason Confirmation Modal -->
+    <div id="reject-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="تأكيد رفض الطلب">
+      <div class="modal-panel" style="max-width: 500px;">
+        <div class="modal-header">
+          <strong>رفض الطلب</strong>
+          <button id="reject-modal-close" class="modal-close-btn" type="button" aria-label="إغلاق">×</button>
+        </div>
+        <form id="reject-form" style="padding: 22px; display: flex; flex-direction: column; gap: 14px;">
+          <div id="reject-order-label" style="font-weight: 700;"></div>
+          <div class="form-field">
+            <label class="form-label" for="reject-reason-input">سبب الرفض (إلزامي ويظهر للعميل):</label>
+            <textarea
+              id="reject-reason-input"
+              class="editorial-textarea"
+              rows="3"
+              placeholder="مثال: صورة الإيصال غير واضحة أو المبلغ المحول ناقص..."
+              required
+            ></textarea>
+          </div>
+          <div style="display: flex; gap: 10px; justify-content: flex-end;">
+            <button id="reject-cancel-btn" class="btn-editorial-secondary" type="button">إلغاء</button>
+            <button class="btn-editorial-primary" type="submit" style="background: #b91c1c; border-color: #b91c1c;">
+              تأكيد الرفض
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Permanent Delete Confirmation Modal -->
+    <div id="confirm-delete-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="تأكيد الحذف النهائي">
+      <div class="modal-panel" style="max-width: 460px;">
+        <div class="modal-header">
+          <strong>تأكيد الحذف النهائي</strong>
+          <button id="delete-modal-close" class="modal-close-btn" type="button" aria-label="إغلاق">×</button>
+        </div>
+        <div style="padding: 22px; display: flex; flex-direction: column; gap: 16px;">
+          <p id="delete-confirm-message" style="margin: 0;"></p>
+          <div style="display: flex; gap: 10px; justify-content: flex-end;">
+            <button id="delete-cancel-btn" class="btn-editorial-secondary" type="button">إلغاء</button>
+            <button id="delete-confirm-btn" class="btn-editorial-primary" type="button" style="background: #b91c1c; border-color: #b91c1c;">
+              حذف نهائي
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 80mm Thermal Printable Receipt Container -->
+    <div id="printable-receipt-container" aria-hidden="true"></div>
+
+    <div id="chef-toast-stack" class="toast-stack"></div>
+
+    <script type="module" src="/js/chef.js"></script>
+  </body>
+</html>
